@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif;
+}
+
+html {
+    color: black;
+    background: white;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.whereami-scene {
+    height: 300vh;
+}
+
+.whereami-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+.whereami-questions {
+    display: none;
+    position: absolute;
+    inset: 0;
+    grid-template-rows: repeat(24, 1fr);
+    overflow: hidden;
+    font-size: clamp(24px, 2.3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.whereami-questions p {
+    white-space: nowrap;
+    word-spacing: 0.5em;
+}
+
+.whereami-answer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.whereami-answer h1 {
+    font-size: 32px;
+}
+
+.whereami-scroll {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    width: 100%;
+    padding: 6px;
+    background: white;
+    color: black;
+    font-size: 14px;
+    text-align: center;
+}
+
+.whereami-realization {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+    gap: 48px;
+}
+
+.whereami-realization > p {
+    font-size: 20px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.whereami-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.whereami-links a {
+    color: black;
+}
+
+@supports (animation-timeline: scroll()) {
+    .whereami-questions {
+        display: grid;
+        animation: disappear linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0% 65%;
+    }
+
+    .whereami-answer {
+        opacity: 0;
+        animation: appear linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0% 65%;
+    }
+}
+
+@keyframes disappear {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .whereami-realization {
+        padding: 20px;
+    }
+
+    .whereami-realization > p {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whereami-questions {
+        display: none;
+        animation: none;
+    }
+
+    .whereami-answer {
+        animation: none;
+        opacity: 1;
+    }
+
+    .whereami-scene {
+        height: 100vh;
+    }
+}
