@@ -1,0 +1,224 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Roboto", sans-serif;
+}
+
+@property --fall-progress {
+    syntax: "<number>";
+    initial-value: 0;
+    inherits: true;
+}
+
+html {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+    display: none;
+}
+
+.char-container{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+}
+
+.header-slogan-char{
+    transition: font-size 0.5s;
+    &:hover{
+        font-size: 100px;
+    }
+
+    &:hover + .char-description{
+        opacity: 0.5;
+        font-size: 20px;
+    }
+
+    &:hover(+ .char-container &){
+        font-size: 50px;
+    }
+
+    &:has(+ &:hover){
+        font-size: 50px;
+    }
+}
+
+.char-description{
+    opacity: 0;
+    transition: opacity 0.5s, font-size 0.5s;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    position: absolute;
+    pointer-events: none;
+    top: 100%;
+    padding: 0px;
+    margin: 0px;
+}
+
+.header-slogan-spacechar{
+    padding: 0px 10px;
+}
+
+.header-slogan{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+header{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.falling-images{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.first-scene{
+    height: 800vh;
+
+}
+
+.nav-container{
+    top: 0;
+    position: fixed;
+    min-height: 100vh;
+    z-index: 3;
+}
+
+.whoami-ref{
+    position: fixed;
+    text-decoration: none;
+    color: black;
+    animation: disappear 15s ease-in-out infinite alternate;
+    left: 10%;
+    top: 10%;
+}
+
+.shake-text{
+    display: flex;
+    flex-direction: row;
+}
+
+.shake-text h1{
+    animation: shake 0.15s linear infinite;
+
+}
+
+.shake-text h1:nth-child(2n){
+    animation-delay: -0.05s;
+}
+
+.shake-text h1:nth-child(3n){
+    animation-delay: -0.1s;
+}
+
+.shake-text h1:nth-child(4n){
+    animation-delay: -0.8s;
+}
+
+.whoami-spacechar{
+    padding: 0px 6px;
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(-1px, 1px);
+    }
+    50% {
+        transform: translate(1px, -1px);
+    }
+    75% {
+        transform: translate(-1px, -1px);
+    }
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes disappear {
+    from{
+        opacity: 0.4;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes falling {
+    from {
+        transform: translateY(-150%);
+    }
+
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+.falling-images img {
+    position: absolute;
+    top: 0;
+    width: 180px;
+
+    opacity: 0.8;
+
+    animation: falling 10ms linear both;
+    animation-timeline: scroll(root);
+}
+
+.falling-images img:nth-child(1) {
+    width: 350px;
+    left: 10%;
+    animation-range: 0% 15%;
+}
+
+.falling-images img:nth-child(2) {
+    left: 65%;
+    width: 350px;
+    animation-range: 15% 30%;
+}
+
+.falling-images img:nth-child(3) {
+    left: 0%;
+    width: 400px;
+    animation-range: 30% 45%;
+}
+
+.falling-images img:nth-child(4) {
+    width: 300px;
+    left: 80%;
+    animation-range: 45% 60%;
+}
+
+.falling-images img:nth-child(5) {
+    left: 65%;
+    width: 500px;
+    animation-range: 60% 75%;
+}
+
+.falling-images img:nth-child(6) {
+    left: 35%;
+    width: 350px;
+    animation-range: 80% 95%;
+}
+
+.falling-images img:nth-child(7) {
+    left: 75%;
+    width: 600px;
+    animation-range: 85% 100%;
+}
