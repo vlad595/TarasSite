@@ -8,7 +8,7 @@ let currentIndex = 0;
 music.src = playlist[currentIndex];
 music.volume = 0.5;
 
-music.addEventListenet("ended", () => {
+music.addEventListener("ended", () => {
     currentIndex++;
 
     if(currentIndex === 2){
